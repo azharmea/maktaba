@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মাকতাবাতুল ইলম</title>
+<meta name="description" content="এক জায়গায় সব কিতাব, অ্যাপ ও গাইড — ওয়েবে পড়ুন, APK নিন, প্লে স্টোর থেকে ইনস্টল করুন।">
+<link rel="canonical" href="https://maktaba.ilmchat.com/">
+<meta property="og:url" content="https://maktaba.ilmchat.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="মাকতাবাতুল ইলম — مكتبة العلم">
+<meta property="og:description" content="Islamic classics in Arabic, Bangla and English — read on the web, get the app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reverent, a library rather than a shop
+   IDEA: an old maktaba shelf — every kitab a leather-bound spine you can pull out
+   PICTURE: a lit wooden shelf inside a mihrab arch, spines coloured by status
+   COLOUR+TYPE: white paper, maroon leather, burnished gold; Noto Serif Bengali/Newsreader/Amiri titles
+   LAYOUT: header → title + shelf band → search/filters → arch-topped cards → footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141011);--paper:light-dark(#fbf8f3,#1c1617);--ink:light-dark(#1d1416,#f3ece6);
+--mute:light-dark(#6d5f5f,#b9aca7);--line:light-dark(#ece4da,#33292a);
+--lea:light-dark(#6e1a2b,#9b3247);--lea2:light-dark(#4d1220,#7a2537);--gold:light-dark(#a87a2f,#d4a856);
+--wood:light-dark(#8a5a35,#5c3c24);--ok:light-dark(#2f6b4f,#6cc39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri","Inter",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,[dir=rtl] body{font-family:"Amiri","Hind Siliguri",serif;font-size:18px}
+:lang(en) body{font-family:"Inter",system-ui,sans-serif}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif Bengali","Newsreader",serif;line-height:1.15;text-wrap:balance;margin:0}
+:lang(en) h1,:lang(en) h2,:lang(en) h3{font-family:"Newsreader",serif}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{font-family:"Amiri",serif}
+.ar{font-family:"Amiri",serif}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.logo svg{width:34px;height:38px;flex:none}
+.logo b{font-family:"Noto Serif Bengali","Newsreader",serif;font-size:19px;line-height:1.1;display:block}
+.logo small{font-family:"Amiri",serif;color:var(--gold);font-size:15px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font:500 14px "Hind Siliguri","Inter",sans-serif;min-height:38px;padding:0 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--lea);color:#fff}
+/* hero */
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
+.hero p.lead{color:var(--mute);font-size:17px;max-width:60ch;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-size:15px;color:var(--mute)}
+.stats b{font-size:26px;color:var(--ink);font-family:"Newsreader",serif;margin-inline-end:6px}
+.niche{margin-top:clamp(22px,3vw,36px);position:relative;border-radius:min(46vw,520px) min(46vw,520px) 18px 18px/220px 220px 18px 18px;background:radial-gradient(120% 90% at 50% 0%,light-dark(#fff6e6,#3a2a20),light-dark(#f1e3cc,#21181a) 70%);border:1px solid light-dark(#e5d3b5,#3d2f2a);padding:clamp(60px,9vw,110px) clamp(14px,4vw,60px) 0;overflow:hidden}
+.niche::before{content:"";position:absolute;inset:10px 10px 0;border-radius:inherit;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-bottom:0;pointer-events:none}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.8vw,9px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.spine{flex:none;scroll-snap-align:center;width:clamp(42px,6.4vw,64px);border:0;cursor:pointer;color:#f6e7c8;border-radius:5px 5px 2px 2px;position:relative;
+ background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.22)),var(--c);
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),4px 0 8px -4px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0}
+.spine::before,.spine::after{content:"";width:72%;height:3px;border-block:1px solid color-mix(in srgb,#e9c77e 70%,transparent)}
+.spine span{writing-mode:vertical-rl;font-family:"Amiri",serif;font-size:clamp(15px,1.6vw,19px);font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.spine:hover,.spine:focus-visible{transform:translateY(-14px)}
+.spine:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.spine.dim{filter:saturate(.35) brightness(.92);opacity:.85}
+.plank{height:22px;margin:0 calc(-1*clamp(14px,4vw,60px));background:linear-gradient(var(--wood),color-mix(in srgb,var(--wood) 70%,#000));box-shadow:0 -1px 0 rgba(255,255,255,.25) inset}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--paper)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px inherit;font-family:inherit;min-height:48px;outline:none}
+.search:focus-within{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);font:500 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,.lang button:focus-visible,.search input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h2.sec{font-size:clamp(24px,3vw,32px);margin:34px 0 16px;display:flex;align-items:baseline;gap:12px}
+h2.sec small{font:400 15px "Hind Siliguri","Inter",sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:150px 150px 18px 18px/56px 56px 18px 18px;padding:34px 22px 20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px;transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--gold)}
+.card .arn{font-family:"Amiri",serif;font-size:26px;line-height:1.3;color:var(--lea);text-align:center}
+.card h3{font-size:21px;text-align:center}
+.card .by{color:var(--mute);font-size:14px;text-align:center;margin-top:-4px}
+.card p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.st{font-weight:600;border:0;color:#fff}
+.st.live{background:var(--ok)}.st.translating{background:var(--gold)}.st.beta{background:#5a6b8c}.st.soon{background:light-dark(#b9aea6,#55494a)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;text-decoration:none;font:600 15px inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 10px;text-align:center}
+.btn.main{grid-column:1/-1;background:var(--lea);border-color:var(--lea);color:#fff}
+.btn.main:hover{background:var(--lea2)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn svg{width:18px;height:18px;flex:none}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px;display:none}
+/* share sheet */
+dialog{border:0;border-radius:20px;padding:22px;background:var(--paper);color:var(--ink);width:min(92vw,380px)}
+dialog::backdrop{background:rgba(20,10,12,.45)}
+dialog h3{font-size:19px;margin-bottom:14px}
+.sh{display:grid;gap:8px}
+.note{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
+/* about + footer */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;background:var(--paper);border-block:1px solid var(--line)}
+.about h3{font-size:19px;margin-bottom:6px;color:var(--lea)}
+.about p{margin:0;color:var(--mute);font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:14px}
+footer .ar{font-size:22px;color:var(--gold);display:block;margin-bottom:6px}
+@media(max-width:600px){.hd{flex-wrap:wrap}.lang button{padding:0 9px}.shelf{justify-content:flex-start}.acts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+ <a class="logo" href="#top" aria-label="home">
+  <svg viewBox="0 0 34 38" aria-hidden="true"><path d="M3 37V16C3 7.5 9.5 2 17 2s14 5.5 14 14v21z" fill="var(--lea)"/><path d="M8 37V18c0-5.3 4-9.2 9-9.2s9 3.9 9 9.2v19" fill="none" stroke="var(--gold)" stroke-width="1.6"/><rect x="11" y="22" width="3" height="15" fill="#f1d9a6"/><rect x="15.5" y="19" width="3" height="18" fill="#e9c77e"/><rect x="20" y="23" width="3" height="14" fill="#f1d9a6"/></svg>
+  <span><b data-t="brand">মাকতাবাতুল ইলম</b><small>مكتبة العلم · <span style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.02em">ilmChat</span></small></span>
+ </a>
+ <div class="lang" role="group" aria-label="Language">
+  <button data-l="bn">বাংলা</button><button data-l="en">English</button><button data-l="ar">العربية</button>
+ </div>
+</div></header>
+
+<main id="top">
+<section class="hero band"><div class="wrap">
+ <h1 data-t="h1">সব কিতাব ও অ্যাপ, এক জায়গায়</h1>
+ <p class="lead" data-t="lead">উম্মাহর জন্য মূল উৎসের কিতাব — আরবি, বাংলা ও ইংরেজিতে। ওয়েবে পড়ুন, APK নামান, অথবা প্লে স্টোর থেকে ইনস্টল করুন।</p>
+ <div class="stats" id="stats"><!--S:stats--><!--E:stats--></div>
+ <div class="niche"><div class="shelf" id="shelf" aria-label="Books"><!--S:shelf--><!--E:shelf--></div><div class="plank"></div></div>
+ <div class="legend" id="legend"><!--S:legend--><!--E:legend--></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="tools">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q" type="search" autocomplete="off" data-tp="search" placeholder="খুঁজুন…"></label>
+  <div class="chips" id="chips"><!--S:chips--><!--E:chips--></div>
+ </div>
+ <div id="list"><!--S:list--><!--E:list--></div>
+ <div class="empty" id="empty" data-t="empty">কিছু পাওয়া যায়নি।</div>
+</div></section>
+
+<section class="about band"><div class="wrap about" style="padding:0;border:0;background:none">
+ <div><h3 data-t="a1h">মূল উৎস থেকে ইলম</h3><p data-t="a1p">ছোট ছোট ব্যাখ্যার বইয়ের বদলে সরাসরি উম্মাহর বড় বড় কিতাব — আরবি মূলপাঠের পাশে অনুবাদসহ।</p></div>
+ <div><h3 data-t="a2h">সবার জন্য উন্মুক্ত</h3><p data-t="a2p">অনুবাদ CC BY-SA লাইসেন্সে উন্মুক্ত — উৎস উল্লেখ করে যে কেউ শেয়ার ও প্রকাশ করতে পারবেন।</p></div>
+ <div><h3 data-t="a3h">ভুল দেখলে জানান</h3><p data-t="a3p">প্রতিটি কিতাবের পাতায় ভুল জানানোর ব্যবস্থা আছে। আলেমগণের সংশোধনে অনুবাদ নিয়মিত উন্নত হয়।</p></div>
+</div></section>
+
+<footer class="band"><span class="ar">صدقة جارية</span><span data-t="foot">আল্লাহর সন্তুষ্টির জন্য — সাদাকায়ে জারিয়া।</span><br><span data-t="contact">যোগাযোগ</span>: support@ilmchat.com</footer>
+</main>
+
+<dialog id="dlg"><h3 data-t="share">শেয়ার করুন</h3><div class="sh" id="sh"></div><p class="note" id="note"></p>
+ <button class="btn" id="dclose" style="width:100%;margin-top:6px" data-t="close">বন্ধ করুন</button></dialog>
+
+<script>
+{
+/* ============ এখানে নতুন কিতাব/অ্যাপ যোগ করুন ============
+   status: live (চালু) | translating (অনুবাদ চলছে) | beta | soon (শীঘ্রই)
+   web / apk / play: লিংক না থাকলে "" রাখুন — বাটন নিজে থেকেই "শীঘ্রই" দেখাবে */
+const SITE_URL = "https://maktaba.ilmchat.com";
+const ILMCHAT_SHARE = "https://app.ilmchat.com/?share="; // bidaya সাইটের ilmChat শেয়ার লিংকের সাথে মিলিয়ে নিতে হবে
+const ITEMS = [
+ {id:"bidaya",cat:"kitab",c:"#6e1a2b",ar:"البداية والنهاية",bn:"আল-বিদায়া ওয়ান-নিহায়া",en:"Al-Bidaya wan-Nihaya",
+  by:{bn:"ইমাম ইবনু কাসীর",en:"Imam Ibn Kathir",ar:"الإمام ابن كثير"},status:"translating",langs:["ar","bn","en"],
+  d:{bn:"সৃষ্টির সূচনা থেকে নবীদের ইতিহাস, সীরাত ও ইসলামের ইতিহাস — পূর্ণাঙ্গ।",en:"History from creation, the prophets and the Sira to Islamic history — complete.",ar:"التاريخ من بدء الخلق وقصص الأنبياء والسيرة إلى تاريخ الإسلام."},
+  web:"https://bidaya.ilmchat.com",apk:"",play:""},
+ {id:"riyad",cat:"kitab",c:"#1f4f46",ar:"رياض الصالحين",bn:"রিয়াদুস সালিহীন",en:"Riyad as-Salihin",
+  by:{bn:"ইমাম নববী",en:"Imam an-Nawawi",ar:"الإمام النووي"},status:"translating",langs:["ar","bn","en"],audio:true,
+  d:{bn:"আমল ও আখলাকের সহীহ হাদীস সংকলন — প্রতিটি হাদীসের আরবি তিলাওয়াতসহ।",en:"Authentic hadith on deeds and character, with Arabic audio for every hadith.",ar:"أحاديث صحيحة في الأعمال والأخلاق مع تلاوة صوتية لكل حديث."},
+  web:"https://riyad.ilmchat.com",apk:"",play:""},
+ {id:"siyar",cat:"kitab",c:"#3d2c52",ar:"سير أعلام النبلاء",bn:"সিয়ারু আ'লামিন নুবালা",en:"Siyar A'lam an-Nubala",
+  by:{bn:"ইমাম যাহাবী",en:"Imam adh-Dhahabi",ar:"الإمام الذهبي"},status:"live",langs:["ar"],
+  d:{bn:"সাহাবী, তাবেঈ ও আলেমদের জীবনী — এখন আরবি মূলপাঠ, অনুবাদ আসছে।",en:"Lives of the Companions and scholars — Arabic text now, translation to follow.",ar:"تراجم الصحابة والتابعين والعلماء — النص العربي كاملاً."},
+  web:"https://siyar.ilmchat.com",apk:"",play:""},
+ {id:"tafsir",cat:"kitab",c:"#7a4a1c",ar:"تفسير ابن كثير",bn:"তাফসীর ইবনু কাসীর",en:"Tafsir Ibn Kathir",by:{bn:"ইমাম ইবনু কাসীর",en:"Imam Ibn Kathir",ar:"الإمام ابن كثير"},status:"soon",langs:["ar","bn","en"],
+  d:{bn:"কুরআনের তাফসীর — কুরআন ও সহীহ হাদীসের আলোকে।",en:"Quran commentary grounded in the Quran and authentic hadith.",ar:"تفسير القرآن بالقرآن والسنة الصحيحة."},web:"",apk:"",play:""},
+ {id:"bukhari",cat:"kitab",c:"#13405e",ar:"صحيح البخاري",bn:"সহীহ বুখারী",en:"Sahih al-Bukhari",by:{bn:"ইমাম বুখারী",en:"Imam al-Bukhari",ar:"الإمام البخاري"},status:"soon",langs:["ar","bn","en"],d:{bn:"কুরআনের পর সবচেয়ে বিশুদ্ধ গ্রন্থ।",en:"The most authentic book after the Quran.",ar:"أصح كتاب بعد كتاب الله."},web:"",apk:"",play:""},
+ {id:"muslim",cat:"kitab",c:"#2c5a3f",ar:"صحيح مسلم",bn:"সহীহ মুসলিম",en:"Sahih Muslim",by:{bn:"ইমাম মুসলিম",en:"Imam Muslim",ar:"الإمام مسلم"},status:"soon",langs:["ar","bn","en"],d:{bn:"সহীহ হাদীসের দ্বিতীয় প্রধান সংকলন।",en:"The second great collection of authentic hadith.",ar:"ثاني الصحيحين."},web:"",apk:"",play:""},
+ {id:"abudawud",cat:"kitab",c:"#5b2333",ar:"سنن أبي داود",bn:"সুনানু আবী দাউদ",en:"Sunan Abi Dawud",by:{bn:"ইমাম আবু দাউদ",en:"Imam Abu Dawud",ar:"الإمام أبو داود"},status:"soon",langs:["ar","bn","en"],d:{bn:"আহকামের হাদীসের অন্যতম প্রধান সংকলন।",en:"A core collection of hadith on rulings.",ar:"من أهم كتب أحاديث الأحكام."},web:"",apk:"",play:""},
+ {id:"tirmidhi",cat:"kitab",c:"#4a3a1a",ar:"جامع الترمذي",bn:"জামি' আত-তিরমিযী",en:"Jami' at-Tirmidhi",by:{bn:"ইমাম তিরমিযী",en:"Imam at-Tirmidhi",ar:"الإمام الترمذي"},status:"soon",langs:["ar","bn","en"],d:{bn:"হাদীসের মান ও ফকীহদের মতামতসহ।",en:"With hadith grading and the views of the jurists.",ar:"مع الحكم على الأحاديث وأقوال الفقهاء."},web:"",apk:"",play:""},
+ {id:"nasai",cat:"kitab",c:"#284860",ar:"سنن النسائي",bn:"সুনানুন নাসাঈ",en:"Sunan an-Nasa'i",by:{bn:"ইমাম নাসাঈ",en:"Imam an-Nasa'i",ar:"الإمام النسائي"},status:"soon",langs:["ar","bn","en"],d:{bn:"সূক্ষ্ম যাচাইয়ের জন্য প্রসিদ্ধ সুনান।",en:"The Sunan known for its strict selection.",ar:"المجتبى من السنن."},web:"",apk:"",play:""},
+ {id:"ibnmajah",cat:"kitab",c:"#3f3f22",ar:"سنن ابن ماجه",bn:"সুনানু ইবনি মাজাহ",en:"Sunan Ibn Majah",by:{bn:"ইমাম ইবনু মাজাহ",en:"Imam Ibn Majah",ar:"الإمام ابن ماجه"},status:"soon",langs:["ar","bn","en"],d:{bn:"কুতুবে সিত্তার ষষ্ঠ গ্রন্থ।",en:"The sixth of the six books of hadith.",ar:"سادس الكتب الستة."},web:"",apk:"",play:""},
+ {id:"ilmchat",cat:"app",c:"#a87a2f",ar:"علم شات",bn:"ইলমচ্যাট",en:"ilmChat",by:{bn:"চ্যাট, কল ও ইলম",en:"Chat, calls and ilm",ar:"دردشة واتصال وعلم"},status:"beta",langs:["bn","en","ar"],
+  d:{bn:"ফিতনামুক্ত চ্যাট, অডিও-ভিডিও কল — সাথে কুরআন, দুআ ও ইলম ভাণ্ডার।",en:"Fitnah-free chat and calls, with Quran, duas and an ilm treasury.",ar:"دردشة ومكالمات خالية من الفتن مع القرآن والأذكار."},web:"https://app.ilmchat.com",apk:"",play:""},
+ {id:"omra",cat:"app",c:"#2f6b4f",ar:"دليل الحج والعمرة",bn:"হজ ও উমরা গাইড",en:"Hajj & Umrah Guide",by:{bn:"অফলাইনেও চলে",en:"Works offline",ar:"يعمل دون إنترنت"},status:"beta",langs:["bn","en","ar"],
+  d:{bn:"সহীহ দলীলসহ ধাপে ধাপে হজ-উমরা, অডিও দুআসহ।",en:"Step-by-step Hajj and Umrah with evidence and audio duas.",ar:"الحج والعمرة خطوة بخطوة بالأدلة مع الأدعية الصوتية."},web:"https://omra.ilmchat.com",apk:"",play:""},
+ {id:"darulilm",cat:"app",c:"#13405e",ar:"دار العلم أونلاين",bn:"দারুল ইলম অনলাইন",en:"Darul Ilm Online",by:{bn:"অনলাইন মাদরাসা",en:"Online madrasa",ar:"مدرسة إلكترونية"},status:"soon",langs:["bn","en","ar"],
+  d:{bn:"ঘরে বসে দ্বীনি শিক্ষা — বাংলাদেশের জন্য।",en:"Islamic learning from home, for Bangladesh.",ar:"تعلّم العلم الشرعي من البيت."},web:"",apk:"",play:""}
+];
+const T={
+ bn:{brand:"মাকতাবাতুল ইলম",h1:"সব কিতাব ও অ্যাপ, এক জায়গায়",lead:"উম্মাহর জন্য মূল উৎসের কিতাব — আরবি, বাংলা ও ইংরেজিতে। ওয়েবে পড়ুন, APK নামান, অথবা প্লে স্টোর থেকে ইনস্টল করুন।",search:"কিতাব বা অ্যাপ খুঁজুন…",all:"সব",kitab:"কিতাব",app:"অ্যাপ ও গাইড",tool:"টুলস",kitabS:"ইসলামী ক্লাসিক কিতাব",appS:"অ্যাপ ও গাইড",toolS:"দৈনন্দিন টুলস",live:"চালু",translating:"অনুবাদ চলছে",beta:"বেটা",soon:"শীঘ্রই",read:"ওয়েবে পড়ুন",open:"খুলুন",apk:"APK",play:"প্লে স্টোর",share:"শেয়ার করুন",close:"বন্ধ করুন",copy:"লিংক কপি",copied:"লিংক কপি হয়েছে",empty:"কিছু পাওয়া যায়নি।",nKitab:"কিতাব",nLive:"এখন পড়া যায়",nApp:"অ্যাপ ও গাইড",audio:"অডিও",ar:"আরবি",bn:"বাংলা",en:"ইংরেজি",a1h:"মূল উৎস থেকে ইলম",a1p:"ছোট ছোট ব্যাখ্যার বইয়ের বদলে সরাসরি উম্মাহর বড় বড় কিতাব — আরবি মূলপাঠের পাশে অনুবাদসহ।",a2h:"সবার জন্য উন্মুক্ত",a2p:"অনুবাদ CC BY-SA লাইসেন্সে উন্মুক্ত — উৎস উল্লেখ করে যে কেউ শেয়ার ও প্রকাশ করতে পারবেন।",a3h:"ভুল দেখলে জানান",a3p:"প্রতিটি কিতাবের পাতায় ভুল জানানোর ব্যবস্থা আছে। আলেমগণের সংশোধনে অনুবাদ নিয়মিত উন্নত হয়।",foot:"আল্লাহর সন্তুষ্টির জন্য — সাদাকায়ে জারিয়া।",contact:"যোগাযোগ"},
+ en:{brand:"Maktabat al-Ilm",h1:"Every kitab and app, in one place",lead:"The great source books of the ummah — in Arabic, Bangla and English. Read on the web, download the APK, or install from the Play Store.",search:"Search books or apps…",all:"All",kitab:"Books",app:"Apps & guides",tool:"Tools",kitabS:"Islamic classics",appS:"Apps & guides",toolS:"Everyday tools",live:"Live",translating:"Translating",beta:"Beta",soon:"Coming soon",read:"Read online",open:"Open",apk:"APK",play:"Play Store",share:"Share",close:"Close",copy:"Copy link",copied:"Link copied",empty:"Nothing found.",nKitab:"books",nLive:"readable now",nApp:"apps & guides",audio:"Audio",ar:"Arabic",bn:"Bangla",en:"English",a1h:"Knowledge from the source",a1p:"The ummah's great books themselves, rather than small derivative works — with translation beside the Arabic text.",a2h:"Open for everyone",a2p:"Translations are released under CC BY-SA — anyone may share and publish them with credit to the source.",a3h:"Spotted a mistake?",a3p:"Every book page has an error-report option. Scholars' corrections keep improving the translation.",foot:"For the pleasure of Allah — a sadaqah jariyah.",contact:"Contact"},
+ ar:{brand:"مكتبة العلم",h1:"كل الكتب والتطبيقات في مكان واحد",lead:"أمهات كتب الأمة بالعربية والبنغالية والإنجليزية. اقرأ على الويب، أو حمّل التطبيق، أو ثبّته من متجر بلاي.",search:"ابحث عن كتاب أو تطبيق…",all:"الكل",kitab:"الكتب",app:"التطبيقات والأدلة",tool:"أدوات",kitabS:"أمهات الكتب",appS:"التطبيقات والأدلة",toolS:"أدوات يومية",live:"متاح",translating:"قيد الترجمة",beta:"تجريبي",soon:"قريباً",read:"اقرأ على الويب",open:"افتح",apk:"APK",play:"متجر بلاي",share:"شارك",close:"إغلاق",copy:"نسخ الرابط",copied:"تم نسخ الرابط",empty:"لا توجد نتائج.",nKitab:"كتب",nLive:"متاح للقراءة",nApp:"تطبيقات وأدلة",audio:"صوت",ar:"العربية",bn:"البنغالية",en:"الإنجليزية",a1h:"العلم من مصادره",a1p:"أمهات الكتب نفسها بدل المختصرات، مع الترجمة بجوار النص العربي.",a2h:"متاح للجميع",a2p:"الترجمات مرخّصة برخصة CC BY-SA — يجوز نشرها مع ذكر المصدر.",a3h:"وجدت خطأ؟",a3p:"في كل صفحة خيار للإبلاغ عن الخطأ، وتتحسن الترجمة بمراجعة أهل العلم.",foot:"ابتغاء وجه الله — صدقة جارية.",contact:"تواصل"}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nav=(navigator.language||"en").toLowerCase();
+let L=store.get("mk-lang")||(nav.startsWith("ar")?"ar":nav.startsWith("bn")?"bn":"en");
+let F=store.get("mk-filter")||"all",Q="";
+const $=id=>document.getElementById(id);
+const ic={web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4z"/><path d="M12 6v14"/></svg>',
+ apk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.5v17l14-8.5z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>'};
+const t=k=>T[L][k]??T.en[k]??k;
+const name=it=>L==="ar"?it.ar:it[L];
+const btn=(href,label,icon,cls="")=>href?`<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${ic[icon]}${esc(label)}</a>`:`<span class="btn ${cls}" aria-disabled="true">${ic[icon]}${esc(label)} · ${esc(t("soon"))}</span>`;
+function card(it){
+ const tags=[`<span class="tag st ${it.status}">${esc(t(it.status))}</span>`,...it.langs.map(l=>`<span class="tag">${esc(t(l))}</span>`),it.audio?`<span class="tag">${esc(t("audio"))}</span>`:""].join("");
+ return `<article class="card" id="b-${it.id}">
+  ${L!=="ar"?`<div class="arn" lang="ar" dir="rtl">${esc(it.ar)}</div>`:""}
+  <h3>${esc(name(it))}</h3><div class="by">${esc(it.by[L])}</div>
+  <div class="meta">${tags}</div><p>${esc(it.d[L])}</p>
+  <div class="acts">${btn(it.web,it.cat==="kitab"?t("read"):t("open"),"web","main")}${btn(it.apk,t("apk"),"apk")}${btn(it.play,t("play"),"play")}
+   <button class="btn" data-share="${it.id}">${ic.share}${esc(t("share"))}</button></div></article>`;
+}
+function render(){
+ document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+ document.title=t("brand");
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ $("q").placeholder=t("search");
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ const kit=ITEMS.filter(i=>i.cat==="kitab");
+ $("stats").innerHTML=`<span><b>${kit.length}</b>${esc(t("nKitab"))}</span><span><b>${kit.filter(i=>i.web).length}</b>${esc(t("nLive"))}</span><span><b>${ITEMS.length-kit.length}</b>${esc(t("nApp"))}</span>`;
+ $("shelf").innerHTML=kit.map(it=>`<button class="spine ${it.web?"":"dim"}" style="--c:${esc(it.c)};height:${esc(150+((it.id.length*37)%70))}px" data-go="${it.id}" title="${esc(name(it))} — ${esc(t(it.status))}" aria-label="${esc(name(it))}"><span lang="ar">${esc(it.ar)}</span></button>`).join("");
+ $("legend").innerHTML=["live","translating","soon"].map(s=>`<span><i style="background:var(--${s==="live"?"ok":s==="translating"?"gold":"line"})"></i>${esc(t(s))}</span>`).join("");
+ $("chips").innerHTML=["all","kitab","app"].map(c=>`<button class="chip" data-f="${c}" aria-pressed="${c===F}">${esc(t(c))}</button>`).join("");
+ const q=Q.trim().toLowerCase();
+ const match=it=>!q||[it.ar,it.bn,it.en,it.by.bn,it.by.en,it.by.ar,it.d[L]].join(" ").toLowerCase().includes(q);
+ let html="",n=0;
+ for(const c of ["kitab","app"]){
+  if(F!=="all"&&F!==c)continue;
+  const list=ITEMS.filter(i=>i.cat===c&&match(i));n+=list.length;
+  if(list.length)html+=`<h2 class="sec">${esc(t(c+"S"))}<small>${list.length}</small></h2><div class="grid">${list.map(card).join("")}</div>`;
+ }
+ $("list").innerHTML=html;$("empty").style.display=n?"none":"block";
+}
+function share(id){
+ const it=ITEMS.find(i=>i.id===id);const url=it.web||`${SITE_URL}/#b-${id}`;const txt=`${name(it)} — ${url}`;const e=encodeURIComponent;
+ const opts=[["ilmChat",ILMCHAT_SHARE+e(txt)],["WhatsApp","https://wa.me/?text="+e(txt)],["Telegram","https://t.me/share/url?url="+e(url)+"&text="+e(name(it))],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+e(url)]];
+ $("sh").innerHTML=opts.map(([n,h])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")+`<button class="btn" id="cp" data-url="${esc(url)}">${esc(t("copy"))}</button>`;
+ $("note").textContent=url;
+ try{$("dlg").showModal()}catch(err){$("dlg").setAttribute("open","")}
+}
+document.addEventListener("click",e=>{
+ const l=e.target.closest("[data-l]");if(l){L=l.dataset.l;store.set("mk-lang",L);render();return}
+ const f=e.target.closest("[data-f]");if(f){F=f.dataset.f;store.set("mk-filter",F);render();return}
+ const g=e.target.closest("[data-go]");if(g){F="all";Q="";$("q").value="";render();const c=$("b-"+g.dataset.go);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}
+ const s=e.target.closest("[data-share]");if(s){share(s.dataset.share);return}
+ if(e.target.id==="cp"){navigator.clipboard?.writeText(e.target.dataset.url).then(()=>$("note").textContent=t("copied"),()=>{});return}
+ if(e.target.id==="dclose"){try{$("dlg").close()}catch(err){$("dlg").removeAttribute("open")}}
+});
+$("q").addEventListener("input",e=>{Q=e.target.value;render();$("q").focus()});
+render();
+if(location.hash.startsWith("#b-")){const c=document.querySelector(location.hash);c&&setTimeout(()=>c.scrollIntoView({block:"center"}),200)}
+}
+</script>
+</body>
+</html>
