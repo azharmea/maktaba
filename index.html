@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>মাকতাবাতুল ইলম</title>
 <meta name="description" content="এক জায়গায় সব কিতাব, অ্যাপ ও গাইড — ওয়েবে পড়ুন, APK নিন, প্লে স্টোর থেকে ইনস্টল করুন।">
-<link rel="canonical" href="https://maktaba.ilmchat.com/">
-<meta property="og:url" content="https://maktaba.ilmchat.com/">
+<link rel="canonical" href="https://kitab.darulilmonline.com/">
+<meta property="og:url" content="https://kitab.darulilmonline.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="মাকতাবাতুল ইলম — مكتبة العلم">
 <meta property="og:description" content="Islamic classics in Arabic, Bangla and English — read on the web, get the app.">
@@ -116,7 +116,7 @@ footer .ar{font-size:22px;color:var(--gold);display:block;margin-bottom:6px}
 <header><div class="hd">
  <a class="logo" href="#top" aria-label="home">
   <svg viewBox="0 0 34 38" aria-hidden="true"><path d="M3 37V16C3 7.5 9.5 2 17 2s14 5.5 14 14v21z" fill="var(--lea)"/><path d="M8 37V18c0-5.3 4-9.2 9-9.2s9 3.9 9 9.2v19" fill="none" stroke="var(--gold)" stroke-width="1.6"/><rect x="11" y="22" width="3" height="15" fill="#f1d9a6"/><rect x="15.5" y="19" width="3" height="18" fill="#e9c77e"/><rect x="20" y="23" width="3" height="14" fill="#f1d9a6"/></svg>
-  <span><b data-t="brand">মাকতাবাতুল ইলম</b><small>مكتبة العلم · <span style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.02em">ilmChat</span></small></span>
+  <span><b data-t="brand">মাকতাবাতুল ইলম</b><small>مكتبة العلم · <span style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.02em">Darul Ilm Online</span></small></span>
  </a>
  <div class="lang" role="group" aria-label="Language">
   <button data-l="bn">বাংলা</button><button data-l="en">English</button><button data-l="ar">العربية</button>
@@ -159,35 +159,37 @@ footer .ar{font-size:22px;color:var(--gold);display:block;margin-bottom:6px}
 /* ============ এখানে নতুন কিতাব/অ্যাপ যোগ করুন ============
    status: live (চালু) | translating (অনুবাদ চলছে) | beta | soon (শীঘ্রই)
    web / apk / play: লিংক না থাকলে "" রাখুন — বাটন নিজে থেকেই "শীঘ্রই" দেখাবে */
-const SITE_URL = "https://maktaba.ilmchat.com";
+const SITE_URL = "https://kitab.darulilmonline.com";
 const ILMCHAT_SHARE = "https://app.ilmchat.com/?share="; // bidaya সাইটের ilmChat শেয়ার লিংকের সাথে মিলিয়ে নিতে হবে
 const ITEMS = [
  {id:"bidaya",cat:"kitab",c:"#6e1a2b",ar:"البداية والنهاية",bn:"আল-বিদায়া ওয়ান-নিহায়া",en:"Al-Bidaya wan-Nihaya",
   by:{bn:"ইমাম ইবনু কাসীর",en:"Imam Ibn Kathir",ar:"الإمام ابن كثير"},status:"translating",langs:["ar","bn","en"],
   d:{bn:"সৃষ্টির সূচনা থেকে নবীদের ইতিহাস, সীরাত ও ইসলামের ইতিহাস — পূর্ণাঙ্গ।",en:"History from creation, the prophets and the Sira to Islamic history — complete.",ar:"التاريخ من بدء الخلق وقصص الأنبياء والسيرة إلى تاريخ الإسلام."},
-  web:"https://bidaya.ilmchat.com",apk:"",play:""},
+  web:"https://bidaya.darulilmonline.com",apk:"",play:""},
  {id:"riyad",cat:"kitab",c:"#1f4f46",ar:"رياض الصالحين",bn:"রিয়াদুস সালিহীন",en:"Riyad as-Salihin",
   by:{bn:"ইমাম নববী",en:"Imam an-Nawawi",ar:"الإمام النووي"},status:"done",langs:["ar","bn","en"],audio:true,
   d:{bn:"আমল ও আখলাকের সহীহ হাদীস সংকলন — পূর্ণাঙ্গ অনুবাদ সম্পন্ন, প্রতিটি হাদীসের আরবি তিলাওয়াতসহ।",en:"Authentic hadith on deeds and character — fully translated, with Arabic audio for every hadith.",ar:"أحاديث صحيحة في الأعمال والأخلاق — مترجم كاملاً مع تلاوة صوتية لكل حديث."},
-  web:"https://riyad.ilmchat.com",apk:"",play:""},
+  web:"https://riyad.darulilmonline.com",apk:"",play:""},
  {id:"siyar",cat:"kitab",c:"#3d2c52",ar:"سير أعلام النبلاء",bn:"সিয়ারু আ'লামিন নুবালা",en:"Siyar A'lam an-Nubala",
   by:{bn:"ইমাম যাহাবী",en:"Imam adh-Dhahabi",ar:"الإمام الذهبي"},status:"live",langs:["ar"],
   d:{bn:"সাহাবী, তাবেঈ ও আলেমদের জীবনী — এখন আরবি মূলপাঠ, অনুবাদ আসছে।",en:"Lives of the Companions and scholars — Arabic text now, translation to follow.",ar:"تراجم الصحابة والتابعين والعلماء — النص العربي كاملاً."},
-  web:"https://siyar.ilmchat.com",apk:"",play:""},
+  web:"https://siyar.darulilmonline.com",apk:"",play:""},
  {id:"tafsir",cat:"kitab",c:"#7a4a1c",ar:"تفسير ابن كثير",bn:"তাফসীর ইবনু কাসীর",en:"Tafsir Ibn Kathir",by:{bn:"ইমাম ইবনু কাসীর",en:"Imam Ibn Kathir",ar:"الإمام ابن كثير"},status:"soon",langs:["ar","bn","en"],
   d:{bn:"কুরআনের তাফসীর — কুরআন ও সহীহ হাদীসের আলোকে।",en:"Quran commentary grounded in the Quran and authentic hadith.",ar:"تفسير القرآن بالقرآن والسنة الصحيحة."},web:"",apk:"",play:""},
  {id:"bukhari",cat:"kitab",c:"#13405e",ar:"صحيح البخاري",bn:"সহীহ বুখারী",en:"Sahih al-Bukhari",by:{bn:"ইমাম বুখারী",en:"Imam al-Bukhari",ar:"الإمام البخاري"},status:"soon",langs:["ar","bn","en"],d:{bn:"কুরআনের পর সবচেয়ে বিশুদ্ধ গ্রন্থ।",en:"The most authentic book after the Quran.",ar:"أصح كتاب بعد كتاب الله."},web:"",apk:"",play:""},
  {id:"muslim",cat:"kitab",c:"#2c5a3f",ar:"صحيح مسلم",bn:"সহীহ মুসলিম",en:"Sahih Muslim",by:{bn:"ইমাম মুসলিম",en:"Imam Muslim",ar:"الإمام مسلم"},status:"soon",langs:["ar","bn","en"],d:{bn:"সহীহ হাদীসের দ্বিতীয় প্রধান সংকলন।",en:"The second great collection of authentic hadith.",ar:"ثاني الصحيحين."},web:"",apk:"",play:""},
- {id:"abudawud",cat:"kitab",c:"#5b2333",ar:"سنن أبي داود",bn:"সুনানু আবী দাউদ",en:"Sunan Abi Dawud",by:{bn:"ইমাম আবু দাউদ",en:"Imam Abu Dawud",ar:"الإمام أبو داود"},status:"soon",langs:["ar","bn","en"],d:{bn:"আহকামের হাদীসের অন্যতম প্রধান সংকলন।",en:"A core collection of hadith on rulings.",ar:"من أهم كتب أحاديث الأحكام."},web:"",apk:"",play:""},
+ {id:"abudawud",cat:"kitab",c:"#5b2333",ar:"سنن أبي داود",bn:"সুনানু আবী দাউদ",en:"Sunan Abi Dawud",by:{bn:"ইমাম আবু দাউদ",en:"Imam Abu Dawud",ar:"الإمام أبو داود"},status:"live",langs:["ar"],d:{bn:"আহকামের হাদীসের অন্যতম প্রধান সংকলন।",en:"A core collection of hadith on rulings.",ar:"من أهم كتب أحاديث الأحكام."},web:"https://abudawud.darulilmonline.com",apk:"",play:""},
  {id:"tirmidhi",cat:"kitab",c:"#4a3a1a",ar:"جامع الترمذي",bn:"জামি' আত-তিরমিযী",en:"Jami' at-Tirmidhi",by:{bn:"ইমাম তিরমিযী",en:"Imam at-Tirmidhi",ar:"الإمام الترمذي"},status:"soon",langs:["ar","bn","en"],d:{bn:"হাদীসের মান ও ফকীহদের মতামতসহ।",en:"With hadith grading and the views of the jurists.",ar:"مع الحكم على الأحاديث وأقوال الفقهاء."},web:"",apk:"",play:""},
  {id:"nasai",cat:"kitab",c:"#284860",ar:"سنن النسائي",bn:"সুনানুন নাসাঈ",en:"Sunan an-Nasa'i",by:{bn:"ইমাম নাসাঈ",en:"Imam an-Nasa'i",ar:"الإمام النسائي"},status:"soon",langs:["ar","bn","en"],d:{bn:"সূক্ষ্ম যাচাইয়ের জন্য প্রসিদ্ধ সুনান।",en:"The Sunan known for its strict selection.",ar:"المجتبى من السنن."},web:"",apk:"",play:""},
  {id:"ibnmajah",cat:"kitab",c:"#3f3f22",ar:"سنن ابن ماجه",bn:"সুনানু ইবনি মাজাহ",en:"Sunan Ibn Majah",by:{bn:"ইমাম ইবনু মাজাহ",en:"Imam Ibn Majah",ar:"الإمام ابن ماجه"},status:"soon",langs:["ar","bn","en"],d:{bn:"কুতুবে সিত্তার ষষ্ঠ গ্রন্থ।",en:"The sixth of the six books of hadith.",ar:"سادس الكتب الستة."},web:"",apk:"",play:""},
  {id:"ilmchat",cat:"app",c:"#a87a2f",ar:"علم شات",bn:"ইলমচ্যাট",en:"ilmChat",by:{bn:"চ্যাট, কল ও ইলম",en:"Chat, calls and ilm",ar:"دردشة واتصال وعلم"},status:"beta",langs:["bn","en","ar"],
   d:{bn:"ফিতনামুক্ত চ্যাট, অডিও-ভিডিও কল — সাথে কুরআন, দুআ ও ইলম ভাণ্ডার।",en:"Fitnah-free chat and calls, with Quran, duas and an ilm treasury.",ar:"دردشة ومكالمات خالية من الفتن مع القرآن والأذكار."},web:"https://app.ilmchat.com",apk:"",play:""},
  {id:"omra",cat:"app",c:"#2f6b4f",ar:"دليل الحج والعمرة",bn:"হজ ও উমরা গাইড",en:"Hajj & Umrah Guide",by:{bn:"অফলাইনেও চলে",en:"Works offline",ar:"يعمل دون إنترنت"},status:"beta",langs:["bn","en","ar"],
-  d:{bn:"সহীহ দলীলসহ ধাপে ধাপে হজ-উমরা, অডিও দুআসহ।",en:"Step-by-step Hajj and Umrah with evidence and audio duas.",ar:"الحج والعمرة خطوة بخطوة بالأدلة مع الأدعية الصوتية."},web:"https://omra.ilmchat.com",apk:"",play:""},
- {id:"darulilm",cat:"app",c:"#13405e",ar:"دار العلم أونلاين",bn:"দারুল ইলম অনলাইন",en:"Darul Ilm Online",by:{bn:"অনলাইন মাদরাসা",en:"Online madrasa",ar:"مدرسة إلكترونية"},status:"soon",langs:["bn","en","ar"],
-  d:{bn:"ঘরে বসে দ্বীনি শিক্ষা — বাংলাদেশের জন্য।",en:"Islamic learning from home, for Bangladesh.",ar:"تعلّم العلم الشرعي من البيت."},web:"",apk:"",play:""}
+  d:{bn:"সহীহ দলীলসহ ধাপে ধাপে হজ-উমরা, অডিও দুআসহ।",en:"Step-by-step Hajj and Umrah with evidence and audio duas.",ar:"الحج والعمرة خطوة بخطوة بالأدلة مع الأدعية الصوتية."},web:"https://omrah.darulilmonline.com",apk:"",play:""},
+ {id:"darulilm",cat:"app",c:"#13405e",ar:"دار العلم أونلاين",bn:"দারুল ইলম অনলাইন",en:"Darul Ilm Online",by:{bn:"অনলাইন মাদরাসা",en:"Online madrasa",ar:"مدرسة إلكترونية"},status:"live",langs:["bn","en","ar"],
+  d:{bn:"ঘরে বসে দ্বীনি শিক্ষা — বাংলাদেশের জন্য।",en:"Islamic learning from home, for Bangladesh.",ar:"تعلّم العلم الشرعي من البيت."},web:"https://darulilmonline.com",apk:"",play:""},
+ {id:"pathshala",cat:"app",c:"#b07d1e",ar:"الكُتّاب",bn:"পাঠশালা",en:"Pathshala",by:{bn:"শিশু ও বড়দের অক্ষর শেখা",en:"Learn to read, kids and adults",ar:"تعليم القراءة للصغار والكبار"},status:"live",langs:["bn","en","ar"],
+  d:{bn:"আরবি, বাংলা, ইংরেজি আর গণিত — একদম শূন্য থেকে, লগইন ছাড়াই, বিনামূল্যে।",en:"Arabic, Bangla, English and maths — from zero, no login, free.",ar:"العربية والبنغالية والإنجليزية والحساب — من الصفر، مجانًا وبلا تسجيل."},web:"https://darulilmonline.com/pathshala/",apk:"",play:""}
 ];
 const T={
  bn:{brand:"মাকতাবাতুল ইলম",h1:"সব কিতাব ও অ্যাপ, এক জায়গায়",lead:"উম্মাহর জন্য মূল উৎসের কিতাব — আরবি, বাংলা ও ইংরেজিতে। ওয়েবে পড়ুন, APK নামান, অথবা প্লে স্টোর থেকে ইনস্টল করুন।",search:"কিতাব বা অ্যাপ খুঁজুন…",all:"সব",kitab:"কিতাব",app:"অ্যাপ ও গাইড",tool:"টুলস",kitabS:"ইসলামী ক্লাসিক কিতাব",appS:"অ্যাপ ও গাইড",toolS:"দৈনন্দিন টুলস",done:"✓ সম্পূর্ণ",live:"চালু",translating:"অনুবাদ চলছে",beta:"বেটা",soon:"শীঘ্রই",read:"ওয়েবে পড়ুন",open:"খুলুন",apk:"APK",play:"প্লে স্টোর",share:"শেয়ার করুন",close:"বন্ধ করুন",copy:"লিংক কপি",copied:"লিংক কপি হয়েছে",empty:"কিছু পাওয়া যায়নি।",nKitab:"কিতাব",nLive:"এখন পড়া যায়",nApp:"অ্যাপ ও গাইড",audio:"অডিও",ar:"আরবি",bn:"বাংলা",en:"ইংরেজি",a1h:"মূল উৎস থেকে ইলম",a1p:"ছোট ছোট ব্যাখ্যার বইয়ের বদলে সরাসরি উম্মাহর বড় বড় কিতাব — আরবি মূলপাঠের পাশে অনুবাদসহ।",a2h:"সবার জন্য উন্মুক্ত",a2p:"অনুবাদ CC BY-SA লাইসেন্সে উন্মুক্ত — উৎস উল্লেখ করে যে কেউ শেয়ার ও প্রকাশ করতে পারবেন।",a3h:"ভুল দেখলে জানান",a3p:"প্রতিটি কিতাবের পাতায় ভুল জানানোর ব্যবস্থা আছে। আলেমগণের সংশোধনে অনুবাদ নিয়মিত উন্নত হয়।",foot:"আল্লাহর সন্তুষ্টির জন্য — সাদাকায়ে জারিয়া।",contact:"যোগাযোগ"},
