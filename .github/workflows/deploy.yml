@@ -15,7 +15,7 @@ jobs:
           node-version: 20
       - run: node tools/prerender.js
       # নতুন অ্যাকাউন্টে প্রথমবার প্রজেক্ট না থাকলে বানায় (থাকলে কিছু করে না)
-      - run: npx --yes wrangler@3 pages project create maktabailm --production-branch=main || true
+      - run: npx --yes wrangler@3 pages project create maktaba-darulilm --production-branch=main || true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -23,4 +23,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=maktabailm --branch=main
+          command: pages deploy dist --project-name=maktaba-darulilm --branch=main
